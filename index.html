@@ -6,6 +6,10 @@
 <title>Black Friday Fusion Imobiliária · Imóveis com desconto em Telêmaco Borba</title>
 <meta name="description" content="Black Friday Fusion Imobiliária: casas e terreno com preço especial em Telêmaco Borba/PR, só até 14/12. Agende sua visita com a Laís pelo WhatsApp (42) 3272-2693.">
 <meta name="theme-color" content="#070708">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:image" content="img/favicon-512.png">
 <meta property="og:title" content="Black Friday Fusion Imobiliária">
 <meta property="og:description" content="Imóveis com desconto em Telêmaco Borba, só até 14/12.">
 
@@ -144,6 +148,22 @@ body.top .chg{opacity:0;transform:translateX(-8px);pointer-events:none}
   .sim .nb[aria-label="Imóvel anterior"],.sim .nb[aria-label="Próximo imóvel"]{width:36px!important;height:36px!important}
   .sim{padding:24px 18px 20px!important}
 }
+/* desempenho: menos desfoque em movimento, camadas próprias para o que anima */
+.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(160deg,#1d1e22 0%,#151619 55%,#111215 100%)!important}
+.cc{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(14,14,16,0.92)!important}
+.bz{contain:paint}
+.bz span[style*="brise2"]{filter:none!important}
+.rail{-webkit-overflow-scrolling:touch}
+@media (max-width:760px){
+  .rail>div{animation:none!important}
+  .bz span[style*="brise2"]:nth-child(2n){display:none}
+  [style*="animation: sweep"]{display:none}
+}
+/* pausa as animações que saíram da tela */
+.off,.off *{animation-play-state:paused!important}
+@keyframes vglow2{0%,100%{opacity:.55}50%{opacity:1}}
+.fone [style*="vglow"]{animation-name:vglow2!important}
+.fone [style*="vphone"]{animation:none!important;transform:rotateY(-13deg) rotateX(4deg)}
 
 </style>
 </head>
@@ -881,7 +901,7 @@ class Component extends DCLogic {
           this.flyTimer = setTimeout(() => this.setState({ phase: 2 }), 40);
         } else if (p < 0.6 && this.state.phase !== 0) {
           this.setState({ p, phase: 0 });
-        } else if (Math.abs(p - this.state.p) > 0.004) {
+        } else if (Math.abs(p - this.state.p) > 0.02) {
           this.setState({ p });
         }
       });
@@ -927,7 +947,7 @@ class Component extends DCLogic {
       { cat: 'casas', tipo: 'casa', cod: '116', bairro: 'Jardim Kroll', titulo: 'Casa com 3 quartos', detalhes: 'Sala, copa e cozinha · lavanderia · 1 banheiro', de: 'R$ 380.000', preco: 'R$ 360.000', extra: 'Economia de R$ 20 mil', url: site + 'venda/casas/telemaco-borba/jardim-kroll/116' },
       { cat: 'terrenos', tipo: 'terreno', cod: '248', bairro: 'Jardim Kroll', titulo: 'Terreno de 202,5 m²', detalhes: '15 m de frente · pronto para construir', de: 'R$ 130.000', preco: 'R$ 115.000', extra: 'Economia de R$ 15 mil', url: site + 'venda/terreno/telemaco-borba/jardim-kroll/248' },
       { cat: 'casas', tipo: 'casa', cod: '323', bairro: 'Nossa Senhora de Fátima', titulo: 'Sobrado com 3 quartos', detalhes: '140 m² · 3 banheiros · 1 vaga', de: 'R$ 570.000', preco: 'R$ 540.000', extra: 'Economia de R$ 30 mil', url: site + 'venda/casas/telemaco-borba/nossa-senhora-de-fatima/323' },
-      { cat: 'aptos', tipo: 'apto', cod: '115', bairro: 'Cem Casa', titulo: 'Apartamento com 2 quartos', detalhes: 'Espaço gourmet · 1 banheiro · lavanderia', de: 'R$ 300.000', preco: 'R$ 290.000', extra: 'Economia de R$ 10 mil', url: site + 'venda/apartamentos/telemaco-borba/cem-casa/115' },
+      { cat: 'aptos', tipo: 'apto', cod: '115', bairro: 'Cem Casa', titulo: 'Apartamento com 2 quartos', detalhes: 'Espaço gourmet · 1 banheiro · lavanderia', de: 'R$ 320.000', preco: 'R$ 290.000', extra: 'Economia de R$ 30 mil', url: site + 'venda/apartamentos/telemaco-borba/cem-casa/115' },
       { cat: 'terrenos', tipo: 'terreno', cod: '293', bairro: 'Parque Limeira Área VI', titulo: 'Terreno de 360 m²', detalhes: '15 m de frente · região residencial', de: 'R$ 150.000', preco: 'R$ 135.000', extra: 'Economia de R$ 15 mil', url: site + 'venda/terreno/telemaco-borba/parque-limeira-area-vi/293' },
       { cat: 'terrenos', tipo: 'terreno', cod: '295', bairro: 'Parque Limeira Área VI', titulo: 'Terreno de 360 m²', detalhes: 'Região residencial', de: 'R$ 150.000', preco: 'R$ 135.000', extra: 'Economia de R$ 15 mil', url: site + 'venda/terreno/telemaco-borba/parque-limeira-area-vi/295' },
       { cat: 'terrenos', tipo: 'terreno', cod: '292', bairro: 'Parque Limeira Área VI', titulo: 'Terreno de 432,65 m²', detalhes: 'Região residencial', de: 'R$ 180.000', preco: 'R$ 160.000', extra: 'Economia de R$ 20 mil', url: site + 'venda/terreno/telemaco-borba/parque-limeira-area-vi/292' },
@@ -1011,6 +1031,7 @@ class Component extends DCLogic {
 
 mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
 (function(){const f=()=>document.body.classList.toggle('top', scrollY<220);f();addEventListener('scroll',f,{passive:true});})();
+(function(){if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'120px 0px'});const watch=()=>document.querySelectorAll('.fone,.bz,.rail,.marq,#assessoria svg').forEach(el=>{if(!el.__w){el.__w=1;io.observe(el);}});watch();setTimeout(watch,1500);})();
 </script>
 </body>
 </html>
